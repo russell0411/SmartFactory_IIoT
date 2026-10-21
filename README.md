@@ -11,7 +11,7 @@ Phase	Versionen	Inhalt
 Simulation & Daten	V1 – V5	Maschinensimulation, Sensordaten, Zeitreihen, große Datensätze, Anomalieerkennung
 Infrastruktur	V6 – V7	SQL-Datenbank, Industrial IoT mit MQTT
 Intelligenz	V8 – V10	Dashboard, Machine Learning, Predictive Maintenance
-Aktueller Stand:V1, V2 und V3 sind veröffentlicht. Die weiteren Versionen folgen mit den Posts.
+Aktueller Stand:V1, V2 und V3 sowie V4 sind veröffentlicht. Die weiteren Versionen folgen mit den Posts.
 V2: Sensordaten und Zeitreihen
 Die Simulation erzeugt 100 Messungen von drei Sensoren (Temperatur, Vibration, Strom). Bis Messung 70 läuft die Maschine normal. Danach beginnt der Verschleiß, und die Werte driften langsam nach oben.
 
