@@ -6,6 +6,7 @@
 
 import random
 import time
+from pathlib import Path
 from datetime import datetime, timedelta
 
 
@@ -20,6 +21,9 @@ grund_vibration = 2.0
 grund_druck = 5.0
 
 anzahl_messungen = 10_000
+
+# Fester Zufallswert: reproduzierbare Daten
+random.seed(42)
 
 startzeit = datetime.now()
 
@@ -94,6 +98,10 @@ for messung in range(anzahl_messungen):
     druck = grund_druck * (0.8 + 0.2 * last)
 
     vibration = grund_vibration + 2 * alterungsgrad
+
+    # Alterung erhöht auch Temperatur und Strom (wie in V3.1)
+    temperatur += 10 * alterungsgrad
+    strom += 2 * alterungsgrad
 
 
     # ======================================
@@ -237,7 +245,7 @@ print("Speicherverbrauch:", round(speicher_mb, 2), "MB")
 # Block 4: Daten als CSV speichern
 # ==========================================
 
-dateiname = "maschinen_daten_V4.csv"
+dateiname = Path(__file__).resolve().parent / "maschinen_daten_V4.csv"
 
 
 # ==========================================
@@ -407,6 +415,10 @@ def simuliere_maschine(anzahl_messungen):
 
         vibration = grund_vibration + 2 * alterungsgrad
 
+        # Alterung erhöht auch Temperatur und Strom (wie in V3.1)
+        temperatur += 10 * alterungsgrad
+        strom += 2 * alterungsgrad
+
         drehzahl += random.uniform(-5, 5)
         strom += random.uniform(-0.2, 0.2)
         temperatur += random.uniform(-0.5, 0.5)
@@ -512,7 +524,7 @@ daten_1m.info()
 
 print("\n=== 1 MILLION MESSUNGEN ALS CSV SPEICHERN ===")
 
-dateiname_1m = "maschinen_daten_1M.csv"
+dateiname_1m = Path(__file__).resolve().parent / "maschinen_daten_1M.csv"
 
 startzeit_csv = time.perf_counter()
 
