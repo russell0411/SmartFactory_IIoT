@@ -23,6 +23,8 @@ print("Druck:", Druck, "bar")
 # ========================================== 
  
 import random 
+# Fester Zufallswert: jeder Lauf liefert dieselben Messwerte
+random.seed(42)
 from datetime import datetime, timedelta 
  
 messdaten = [] 
