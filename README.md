@@ -16,7 +16,21 @@ Das Projekt besteht aus 10 Versionen in 3 Phasen. Jede Version wird in einem Lin
 | Infrastruktur | V6 – V7 | SQL-Datenbank, Industrial IoT mit MQTT |
 | Intelligenz | V8 – V10 | Dashboard, Machine Learning, Predictive Maintenance |
 
-Aktueller Stand: **V1 bis V5** sind veröffentlicht. Die weiteren Versionen folgen mit den Posts.
+Aktueller Stand: **V1 bis V8** sind veröffentlicht. Der Code von V9 (Machine Learning) liegt schon im Repository, der Post dazu folgt.
+
+## V7 + V8: Live-Daten und Dashboard
+
+**Ziel von V7: Daten live.** Bis V6 landeten die Messwerte in Dateien, ein Fehler fiel erst hinterher auf. Jetzt sendet jede simulierte Pumpe ihre Werte jede Sekunde über MQTT (wie Sensoren in einer echten Fabrik). Ein zweites Programm abonniert sie und speichert sie in der SQL-Datenbank. Mehrere Maschinen können gleichzeitig senden.
+
+**Ziel von V8: alles auf einen Blick.** Ein Streamlit-Dashboard zeigt den Zustand jeder Maschine: Ampel, Sensorverläufe, Datenanalyse, erkannte Anomalien (5 Sensoren mit Grenzwerten, z. B. Temperatur > 90 °C), gespeicherte Daten und einen Bericht mit Wartungsempfehlung. Bei einem Fehler springt die Ampel nach wenigen Sekunden auf Rot.
+
+Ausführen (Voraussetzung: ein MQTT-Broker wie Mosquitto auf `localhost:1883`, Pakete `paho-mqtt`, `pandas`, `plotly`, `streamlit`):
+
+```bash
+python V7/mqtt_to_sql.py                                   # Empfänger: MQTT -> SQL
+python V7/mqtt_machine_realtime.py --maschine P-001 --seed 1  # simulierte Pumpe
+streamlit run V8/dashboard.py                              # Dashboard im Browser
+```
 
 ## V2: Sensordaten und Zeitreihen
 
@@ -48,7 +62,7 @@ Durch den festen Zufallswert (`random.seed(42)`) sind die Ergebnisse bei jedem L
 
 ## Ausblick
 
-Im weiteren Verlauf ersetzen intelligentere Verfahren die festen Grenzwerte: realistischere Simulation, Datenbank, MQTT-Übertragung, Dashboard und Machine Learning für Predictive Maintenance.
+Als Nächstes ersetzen intelligentere Verfahren die festen Grenzwerte: Machine Learning (V9) und schließlich Predictive Maintenance (V10), also die Frage, wann eine Pumpe ausfallen wird, bevor es passiert.
 
 ## Feedback
 
